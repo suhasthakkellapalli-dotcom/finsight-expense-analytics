@@ -115,4 +115,5 @@ app.use("/api/:action", (req, res) => {
 app.use((err, req, res, next) =>
   res.status(400).json({ error: "Cannot process request" }),
 );
-app.listen(4311, "127.0.0.1");
+app.listen(Number(process.env.LEDGER_PORT || 4311), "127.0.0.1");
+

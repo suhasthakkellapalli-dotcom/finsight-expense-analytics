@@ -46,6 +46,42 @@ async function api(path, data) {
 $("month").value = new Date().toLocaleDateString("sv-SE").slice(0, 7);
 const money = (n) =>
   (n / 100).toLocaleString("en-IN", { style: "currency", currency: "INR" });
+let ledger = [];
+function filtered() {
+  const query = $("search").value.trim().toLowerCase();
+  return ledger.filter((r) => r.category.toLowerCase().includes(query));
+}
+function renderTransactions() {
+  const rows = filtered();
+  $("list").replaceChildren();
+  for (const { category, cents } of rows) {
+    const line = element("div", category, "item row");
+    line.append(element("b", money(cents)));
+    $("list").append(line);
+  }
+  $("export").disabled = !rows.length;
+  if (!rows.length)
+    $("list").textContent = ledger.length
+      ? "No matching categories."
+      : "No transactions this month.";
+}
+$("search").oninput = renderTransactions;
+$("export").onclick = () => {
+  const lines = ["Category,Amount INR"];
+  for (const { category, cents } of filtered()) {
+    const cell = category
+      .replace(/^\s*[=+\-@\t\r\n]/, "'$&")
+      .replaceAll('"', '""');
+    lines.push('"' + cell + '",' + (cents / 100).toFixed(2));
+  }
+  const link = element("a", "");
+  link.href = URL.createObjectURL(
+    new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8" }),
+  );
+  link.download = "ledger-" + $("month").value + ".csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
 async function refresh() {
   const month = $("month").value;
   const { rows, budget } = await api("ledger?month=" + month);
@@ -62,11 +98,9 @@ async function refresh() {
       spent -= cents;
       groups.set(category, (groups.get(category) || 0) - cents);
     }
-    const line = element("div", category, "item row");
-    line.append(element("b", money(cents)));
-    $("list").append(line);
   }
-  if (!rows.length) $("list").textContent = "No transactions this month.";
+  ledger = rows;
+  renderTransactions();
   $("demo").hidden = !!rows.length;
   $("stats").replaceChildren();
   for (const [label, value] of [
@@ -117,7 +151,12 @@ bind("logout", async () => {
   await api("logout", {});
   location.reload();
 });
-$("month").onchange = () => refresh().catch((e) => show(e.message));
+$("month").onchange = () => {
+  ledger = [];
+  $("search").value = "";
+  renderTransactions();
+  refresh().catch((e) => show(e.message));
+};
 refresh().catch((e) => {
   if (e.message !== "Sign in first") show(e.message);
 });

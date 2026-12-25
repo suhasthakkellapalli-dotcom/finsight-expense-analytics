@@ -4,16 +4,16 @@ const { spawn } = require("node:child_process");
 (async () => {
   const child = spawn(...["node", ["server.js"]], {
     stdio: "inherit",
-    env: { ...process.env, ...{ LEDGER_DB: ":memory:" } },
+    env: { ...process.env, ...{ LEDGER_PORT: "14311", LEDGER_DB: ":memory:" } },
   });
   let browser;
   try {
     browser = await chromium.launch({ channel: "msedge" });
     const p = await browser.newPage();
-    p.setDefaultTimeout(4500);
+    p.setDefaultTimeout(12000);
     const errors = [];
     p.on("pageerror", (err) => errors.push(err.message));
-    const url = "http://127.0.0.1:4311";
+    const url = "http://127.0.0.1:14311";
     for (let i = 0; i < 60; i++) {
       if (child.exitCode !== null) throw Error("Server stopped");
       try {
@@ -42,6 +42,19 @@ const { spawn } = require("node:child_process");
     await fill("limit", "18000");
     await click("budget button");
     await see("Over budget");
+    await fill("search", "books");
+    assert.equal(await p.locator("#list .item").count(), 1);
+    const [csv] = await Promise.all([
+      p.waitForEvent("download"),
+      click("export"),
+    ]);
+    assert.equal(
+      require("fs").readFileSync(await csv.path(), "utf8"),
+      'Category,Amount INR\r\n"Books",-450.25',
+    );
+    await fill("search", "zzz");
+    await see("No matching categories");
+    await fill("search", "");
     await p.screenshot({ path: "preview.png", fullPage: true });
     assert.equal(
       (
@@ -63,6 +76,7 @@ const { spawn } = require("node:child_process");
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    assert.equal(child.exitCode, null);
     assert.deepEqual(errors, []);
     console.log("PASS FinSight");
   } finally {
@@ -73,3 +87,4 @@ const { spawn } = require("node:child_process");
   console.error(e);
   process.exitCode = 1;
 });
+

@@ -72,3 +72,8 @@ Sessions expire after an hour or restart. Entries are append-only.
 ### 15. What would you build next?
 
 I would add reversals and rate limiting before deployment.
+
+
+## Release walkthrough
+
+Filter the selected month by category and export visible transactions as CSV. Monthly totals always reflect the complete month. Category cells are quoted and formula-like values receive a leading apostrophe.

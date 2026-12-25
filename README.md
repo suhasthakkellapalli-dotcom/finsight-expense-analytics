@@ -2,6 +2,10 @@
 
 Track income, spot spending patterns and set a limit in Indian rupees.
 
+## Try this feature
+
+Filter the selected month by category and export visible transactions as CSV. Monthly totals always reflect the complete month. Category cells are quoted and formula-like values receive a leading apostrophe.
+
 ## Quick demonstration
 
 Create a local account, load an example month, add Books for ₹450.25 and set an ₹18,000 limit to reveal overspending.
@@ -10,7 +14,7 @@ Create a local account, load an example month, add Books for ₹450.25 and set a
 
 ## Run locally
 
-Open PowerShell in this folder. Install Node 24. LEDGER_DB optionally overrides ledger.sqlite.
+Open PowerShell in this folder. Install Node 24. LEDGER_DB optionally overrides ledger.sqlite. LEDGER_PORT overrides port 4311.
 
 ```powershell
 npm ci
@@ -55,4 +59,4 @@ node test.cjs
 
 Sessions expire after an hour or restart. Entries are append-only. I would add reversals and rate limiting before deployment.
 
-Recommended license is MIT. Review before adding a license. See [interview guide](INTERVIEW.md).
+See [interview guide](INTERVIEW.md).
