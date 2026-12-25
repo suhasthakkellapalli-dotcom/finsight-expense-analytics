@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>FinSight</title
+  ><link rel="stylesheet" href="style.css" />
+  <main>
+    <header>
+      <b>FinSight</b><small>LOCAL WORKSPACE &nbsp; / &nbsp; FINSIGHT</small>
+    </header>
+    <h1>Your monthly balance</h1>
+    <p>
+      Track income, spot spending patterns and set a limit in Indian rupees.
+    </p>
+    <output id="status" role="alert"></output>
+    <section id="login">
+      <h2>Personal ledger</h2>
+      <form id="auth">
+        <label
+          >Username<input
+            id="user"
+            required
+            minlength="3"
+            maxlength="32"
+            autocomplete="username" /></label
+        ><label
+          >Password<input
+            id="pw"
+            type="password"
+            required
+            minlength="10"
+            autocomplete="current-password"
+        /></label>
+        <div class="row">
+          <button>Sign in</button
+          ><button type="button" id="register" class="light">
+            Create account
+          </button>
+        </div>
+      </form>
+    </section>
+    <div id="desk" hidden>
+      <div class="row">
+        <input id="month" type="month" style="width: auto" /><button
+          id="demo"
+          class="light"
+        >
+          Load example month</button
+        ><button id="logout" class="light">Sign out</button>
+      </div>
+      <div class="grid" id="stats"></div>
+      <div class="grid">
+        <section>
+          <h2>New transaction</h2>
+          <form id="entry">
+            <select aria-label="Type" id="kind">
+              <option>Expense</option>
+              <option>Income</option></select
+            ><label
+              >Category<input id="category" required maxlength="36" /></label
+            ><label
+              >Amount ₹<input
+                id="amount"
+                type="number"
+                min=".01"
+                step=".01"
+                required /></label
+            ><button>Add transaction</button>
+          </form>
+        </section>
+        <section>
+          <h2>Spending by category</h2>
+          <div id="bars"></div>
+          <form id="budget">
+            <label
+              >Monthly limit ₹<input
+                id="limit"
+                type="number"
+                min=".01"
+                step=".01"
+                required /></label
+            ><button>Save limit</button>
+          </form>
+        </section>
+      </div>
+      <section>
+        <h2>Transactions</h2>
+        <div id="list"></div>
+      </section>
+    </div>
+  </main>
+  <script src="app.js" defer></script>
+</html>
