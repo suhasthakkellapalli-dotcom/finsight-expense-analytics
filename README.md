@@ -14,7 +14,7 @@ Create a local account, load an example month, add Books for ₹450.25 and set a
 
 ## Run locally
 
-Open PowerShell in this folder. Install Node 24. LEDGER_DB optionally overrides ledger.sqlite. LEDGER_PORT overrides port 4311.
+Open PowerShell in this folder. Install Node 24. LEDGER_DB optionally overrides ledger.sqlite. LEDGER_PORT overrides port 4311. LEDGER_PORT overrides port 4311.
 
 ```powershell
 npm ci
